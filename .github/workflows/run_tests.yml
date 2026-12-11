@@ -15,11 +15,11 @@ jobs:
       id: timestamp
       run: echo "datetime=$(date +'%Y-%m-%d_%H-%M-%S')" >> $GITHUB_OUTPUT
     
-    # version can be found here https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+    # version can be found here https://dotnet.microsoft.com/en-us/download/dotnet/11.0
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: 11.0.x
 
     - name: Restore required workloads
       run: dotnet workload restore
@@ -27,7 +27,7 @@ jobs:
     - name: Build & Install
       run: dotnet build
     - name: Ensure browsers are installed
-      run: pwsh AudioCuesheetEditor.End2EndTests/bin/Debug/net10.0/playwright.ps1 install --with-deps
+      run: pwsh AudioCuesheetEditor.End2EndTests/bin/Debug/net11.0/playwright.ps1 install --with-deps
 
     - name: Start App
       run: dotnet run --project AudioCuesheetEditor &
@@ -62,5 +62,5 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: playwright-traces-${{ steps.timestamp.outputs.datetime }}
-        path: AudioCuesheetEditor.End2EndTests/bin/Debug/net10.0/playwright-traces/
+        path: AudioCuesheetEditor.End2EndTests/bin/Debug/net11.0/playwright-traces/
         if-no-files-found: ignore
