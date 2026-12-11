@@ -21,7 +21,6 @@ using AudioCuesheetEditor.Services.IO;
 using AudioCuesheetEditor.Services.UI;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
-using Toolbelt.Blazor.HotKeys2;
 
 namespace AudioCuesheetEditor.Services.AudioCuesheet;
 
