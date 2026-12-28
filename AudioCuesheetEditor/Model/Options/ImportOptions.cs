@@ -55,7 +55,7 @@ public class ImportOptions : IOptions
 
     [JsonInclude]
     public Guid? SelectedImportProfileId { get; private set; } = DefaultSelectedImportprofile.Id;
-    public ICollection<Importprofile> ImportProfiles { get; set; } = DefaultImportprofiles;
+    public ICollection<Importprofile> ImportProfiles { get; set; } = [.. DefaultImportprofiles];
     [JsonIgnore]
     public Importprofile? SelectedImportProfile
     {

@@ -34,6 +34,17 @@ public class Importprofile : Validateable
     public string? SchemeAudiofiles { get; set; }
     public string? SchemeTracks { get; set; }
     public TimeSpanFormat? TimeSpanFormat { get; set; }
+
+    public Importprofile Copy(string name) => new()
+    {
+        Name = name,
+        UseRegularExpression = UseRegularExpression,
+        SchemeCuesheet = SchemeCuesheet,
+        SchemeAudiofiles = SchemeAudiofiles,
+        SchemeTracks = SchemeTracks,
+        TimeSpanFormat = TimeSpanFormat == null ? null : new() { Scheme = TimeSpanFormat.Scheme }
+    };
+
     public override ValidationResult Validate(string propertyName)
     {
         var validationStatus = ValidationStatus.NoValidation;

@@ -138,6 +138,12 @@
   <data name="Confirm" xml:space="preserve">
     <value>Bestätigen</value>
   </data>
+  <data name="Copy of {0}" xml:space="preserve">
+    <value>Kopie von {0}</value>
+  </data>
+  <data name="Copy selected profile" xml:space="preserve">
+    <value>Ausgewähltes Profil kopieren</value>
+  </data>
   <data name="Days" xml:space="preserve">
     <value>Tage</value>
   </data>

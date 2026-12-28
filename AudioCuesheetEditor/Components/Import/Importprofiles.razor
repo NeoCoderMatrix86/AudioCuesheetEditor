@@ -32,6 +32,10 @@ along with Foobar.  If not, see
     </MudSelect>
     <MudButtonGroup OverrideStyles="false" Class="ma-2">
         <MudIconButton Color="Color.Primary" Variant="Variant.Filled" Icon="@Icons.Material.Outlined.Add" OnClick="AddImportprofileClick" />
+        <MudTooltip Text="@_localizer["Copy selected profile"]">
+            <MudIconButton Color="Color.Tertiary" Variant="Variant.Filled" Icon="@Icons.Material.Outlined.CopyAll" OnClick="CopyImportprofileClick"
+                           Disabled="_importOptions.SelectedImportProfile == null" aria-label="@_localizer["Copy selected profile"]" />
+        </MudTooltip>
         <MudHidden Breakpoint="Breakpoint.MdAndUp" Invert>
             <MudButton Color="Color.Warning" Variant="Variant.Filled" StartIcon="@Icons.Material.Outlined.Delete" Disabled="_importOptions.SelectedImportProfile == null" OnClick="DeleteImportprofileClick" aria-label="@_localizer["Delete selected profile"]">@_localizer["Delete selected profile"]</MudButton>
         </MudHidden>
@@ -202,8 +206,7 @@ along with Foobar.  If not, see
         var result = await dialog.Result;
         if (result?.Canceled == false)
         {
-            _importOptions!.ImportProfiles = ImportOptions.DefaultImportprofiles;
-            _importOptions!.SelectedImportProfile = ImportOptions.DefaultSelectedImportprofile;
+            _importOptions = new ImportOptions();
             await LocalStorageOptionsProvider.SaveOptionsAsync(_importOptions);
         }
     }
@@ -225,6 +228,24 @@ along with Foobar.  If not, see
             Name = $"{_localizer["New import profile"]} {maxNumber + 1}"
         };
         _importOptions!.SelectedImportProfile = profile;
+        await LocalStorageOptionsProvider.SaveOptionsAsync(_importOptions);
+    }
+
+    async Task CopyImportprofileClick()
+    {
+        if (_importOptions?.SelectedImportProfile is not { } source)
+        {
+            return;
+        }
+
+        var sourceName = string.IsNullOrWhiteSpace(source.Name) ? _localizer["New import profile"].Value : source.Name;
+        var baseName = _localizer["Copy of {0}", sourceName].Value;
+        var name = baseName;
+        for (int number = 2; _importOptions.ImportProfiles.Any(x => x.Name == name); number++)
+        {
+            name = $"{baseName} ({number})";
+        }
+        _importOptions.SelectedImportProfile = source.Copy(name);
         await LocalStorageOptionsProvider.SaveOptionsAsync(_importOptions);
     }
 
