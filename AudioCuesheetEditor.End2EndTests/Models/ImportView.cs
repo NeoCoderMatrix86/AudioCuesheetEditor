@@ -90,8 +90,8 @@ sealed partial class ImportView(IPage page, bool mobile)
 
     internal async Task SwitchImportProfileAsync(string profile)
     {
-        await _page.GetByText("Textfile (common data in").ClickAsync();
-        await _page.GetByText(profile).ClickAsync();
+        await _page.GetByRole(AriaRole.Combobox, new() { Name = "Selected profile" }).ClickAsync();
+        await _page.GetByText(profile, new() { Exact = true }).ClickAsync();
     }
 
     internal async Task ClearSchemeCommonDataAsync() => await _page.Locator("div").Filter(new() { HasTextRegex = SchemeCommonData() }).GetByLabel("Clear").ClickAsync();

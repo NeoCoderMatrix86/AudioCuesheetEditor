@@ -24,6 +24,48 @@ namespace AudioCuesheetEditor.Tests.Model.IO.Import;
 [TestClass()]
 public class ImportprofileTests
 {
+    [TestMethod]
+    public void Copy_WithCustomSettings_CanBeEditedIndependently()
+    {
+        var source = new Importprofile
+        {
+            Name = "Radio",
+            UseRegularExpression = true,
+            SchemeCuesheet = "(?<Title>.+)",
+            SchemeAudiofiles = "(?<Name>.+)",
+            SchemeTracks = "(?<Artist>.+) - (?<Title>.+)",
+            TimeSpanFormat = new() { Scheme = "Minutes:Seconds" }
+        };
+
+        var copy = source.Copy("Radio 2");
+
+        Assert.AreNotEqual(source.Id, copy.Id);
+        Assert.AreEqual("Radio 2", copy.Name);
+        Assert.AreEqual(source.UseRegularExpression, copy.UseRegularExpression);
+        Assert.AreEqual(source.SchemeCuesheet, copy.SchemeCuesheet);
+        Assert.AreEqual(source.SchemeAudiofiles, copy.SchemeAudiofiles);
+        Assert.AreEqual(source.SchemeTracks, copy.SchemeTracks);
+        Assert.IsNotNull(copy.TimeSpanFormat);
+        Assert.AreEqual(source.TimeSpanFormat.Scheme, copy.TimeSpanFormat.Scheme);
+
+        copy.TimeSpanFormat.Scheme = "Hours:Minutes:Seconds";
+        Assert.AreEqual("Minutes:Seconds", source.TimeSpanFormat.Scheme);
+        Assert.AreEqual("Radio", source.Name);
+    }
+
+    [TestMethod]
+    public void Copy_WithoutTimeFormat_KeepsAutomaticTimeParsing()
+    {
+        var source = new Importprofile { SchemeTracks = "Artist - Title" };
+
+        var copy = source.Copy("Copy");
+
+        Assert.IsNull(copy.TimeSpanFormat);
+        Assert.IsNull(copy.SchemeCuesheet);
+        Assert.IsNull(copy.SchemeAudiofiles);
+        Assert.AreEqual(source.SchemeTracks, copy.SchemeTracks);
+    }
+
     [TestMethod()]
     public void Validate_WithoutPlaceholder_ReturnsInvalid()
     {

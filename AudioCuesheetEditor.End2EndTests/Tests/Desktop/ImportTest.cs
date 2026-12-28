@@ -23,6 +23,28 @@ namespace AudioCuesheetEditor.End2EndTests.Tests.Desktop;
 public class ImportTest : PlaywrightTestBase
 {
     [TestMethod]
+    public async Task CopyProfile_ShouldKeepOriginalSettings_WhenEditingTheCopy()
+    {
+        var importView = new ImportView(TestPage, DeviceName != null);
+        await importView.GotoAsync();
+        var name = TestPage.GetByRole(AriaRole.Textbox, new() { Name = "Profile name" });
+        var scheme = TestPage.GetByRole(AriaRole.Textbox, new() { Name = "Scheme common data" });
+        var originalName = await name.InputValueAsync();
+        var originalScheme = await scheme.InputValueAsync();
+
+        await TestPage.GetByRole(AriaRole.Button, new() { Name = "Copy selected profile" }).ClickAsync();
+        await Expect(name).ToHaveValueAsync($"Copy of {originalName}");
+        await Expect(scheme).ToHaveValueAsync(originalScheme);
+        await importView.SetSchemeCommonDataAsync("Title / Artist");
+        await scheme.PressAsync("Tab");
+
+        await importView.SwitchImportProfileAsync(originalName);
+        await Expect(scheme).ToHaveValueAsync(originalScheme);
+        await importView.SwitchImportProfileAsync($"Copy of {originalName}");
+        await Expect(scheme).ToHaveValueAsync("Title / Artist");
+    }
+
+    [TestMethod]
     public async Task Import_ShouldImportTracks_WhenUsingSampleInputfile()
     {
         var importView = new ImportView(TestPage, DeviceName != null);
